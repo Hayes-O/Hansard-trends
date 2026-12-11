@@ -8,6 +8,8 @@ Ireland since 1945?** This project reads every speech in the Commons record (Han
 year by year, counts how often chosen topics come up, and publishes the results as an
 interactive website. The website link is in the *About* box of this repository.
 
+![Hansard Trends chart: how often the Commons mentions each topic, 1945 to today](docs/screenshot.png)
+
 The pipeline runs on GitHub Actions. Once a month it downloads the latest debates,
 updates the counts and rebuilds the site, with no manual steps.
 
