@@ -1,4 +1,5 @@
 year,topic,mentions,speeches_mentioning,per_million_words
+1945,Artificial intelligence,0,0,0.0
 1945,Climate,0,0,0.0
 1945,Education,5410,1768,856.9
 1945,Europe,0,0,0.0
@@ -7,6 +8,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1945,NHS,35,23,5.54
 1945,Northern Ireland,578,304,91.55
 1945,Unemployment,709,414,112.3
+1946,Artificial intelligence,0,0,0.0
 1946,Climate,0,0,0.0
 1946,Education,3843,1471,643.55
 1946,Europe,0,0,0.0
@@ -15,6 +17,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1946,NHS,101,74,16.91
 1946,Northern Ireland,476,255,79.71
 1946,Unemployment,1343,599,224.9
+1947,Artificial intelligence,0,0,0.0
 1947,Climate,0,0,0.0
 1947,Education,7451,3001,649.76
 1947,Europe,2,2,0.17
@@ -23,6 +26,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1947,NHS,123,96,10.73
 1947,Northern Ireland,1388,563,121.04
 1947,Unemployment,1409,896,122.87
+1948,Artificial intelligence,0,0,0.0
 1948,Climate,0,0,0.0
 1948,Education,6679,2381,737.11
 1948,Europe,40,29,4.41
@@ -31,6 +35,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1948,NHS,227,171,25.05
 1948,Northern Ireland,959,421,105.84
 1948,Unemployment,1218,750,134.42
+1949,Artificial intelligence,3,1,0.29
 1949,Climate,0,0,0.0
 1949,Education,6417,2459,629.53
 1949,Europe,25,17,2.45
@@ -39,6 +44,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1949,NHS,555,411,54.45
 1949,Northern Ireland,1387,568,136.07
 1949,Unemployment,1639,915,160.79
+1950,Artificial intelligence,0,0,0.0
 1950,Climate,0,0,0.0
 1950,Education,5648,1595,683.6
 1950,Europe,34,25,4.12
@@ -47,6 +53,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1950,NHS,310,223,37.52
 1950,Northern Ireland,821,367,99.37
 1950,Unemployment,1279,729,154.8
+1951,Artificial intelligence,0,0,0.0
 1951,Climate,0,0,0.0
 1951,Education,4818,1513,546.05
 1951,Europe,15,14,1.7
@@ -55,6 +62,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1951,NHS,402,271,45.56
 1951,Northern Ireland,1319,495,149.49
 1951,Unemployment,941,572,106.65
+1952,Artificial intelligence,0,0,0.0
 1952,Climate,0,0,0.0
 1952,Education,6919,2377,617.48
 1952,Europe,37,24,3.3
@@ -63,6 +71,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1952,NHS,611,430,54.53
 1952,Northern Ireland,1198,529,106.91
 1952,Unemployment,2248,1259,200.62
+1953,Artificial intelligence,0,0,0.0
 1953,Climate,0,0,0.0
 1953,Education,7554,2517,761.37
 1953,Europe,34,22,3.43
@@ -71,6 +80,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1953,NHS,398,248,40.11
 1953,Northern Ireland,644,295,64.91
 1953,Unemployment,1666,812,167.92
+1954,Artificial intelligence,0,0,0.0
 1954,Climate,0,0,0.0
 1954,Education,6826,2008,776.27
 1954,Europe,75,36,8.53
@@ -79,6 +89,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1954,NHS,271,198,30.82
 1954,Northern Ireland,907,351,103.15
 1954,Unemployment,913,508,103.83
+1955,Artificial intelligence,0,0,0.0
 1955,Climate,0,0,0.0
 1955,Education,7077,2016,904.45
 1955,Europe,104,56,13.29
@@ -87,6 +98,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1955,NHS,229,179,29.27
 1955,Northern Ireland,1357,496,173.43
 1955,Unemployment,1052,603,134.45
+1956,Artificial intelligence,1,1,0.09
 1956,Climate,0,0,0.0
 1956,Education,9421,2638,885.99
 1956,Europe,271,127,25.49
@@ -95,6 +107,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1956,NHS,399,255,37.52
 1956,Northern Ireland,802,341,75.42
 1956,Unemployment,1472,758,138.43
+1957,Artificial intelligence,0,0,0.0
 1957,Climate,0,0,0.0
 1957,Education,7720,2207,809.1
 1957,Europe,355,196,37.21
@@ -103,6 +116,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1957,NHS,903,452,94.64
 1957,Northern Ireland,412,249,43.18
 1957,Unemployment,1597,794,167.37
+1958,Artificial intelligence,0,0,0.0
 1958,Climate,0,0,0.0
 1958,Education,8217,2273,905.61
 1958,Europe,231,130,25.46
@@ -111,6 +125,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1958,NHS,775,442,85.41
 1958,Northern Ireland,1133,377,124.87
 1958,Unemployment,4149,1454,457.27
+1959,Artificial intelligence,0,0,0.0
 1959,Climate,0,0,0.0
 1959,Education,8487,2299,866.96
 1959,Europe,637,267,65.07
@@ -119,6 +134,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1959,NHS,455,288,46.48
 1959,Northern Ireland,628,304,64.15
 1959,Unemployment,4929,1885,503.5
+1960,Artificial intelligence,0,0,0.0
 1960,Climate,0,0,0.0
 1960,Education,9830,2451,986.12
 1960,Europe,622,295,62.4
@@ -127,6 +143,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1960,NHS,539,326,54.07
 1960,Northern Ireland,1092,424,109.55
 1960,Unemployment,2510,1299,251.8
+1961,Artificial intelligence,0,0,0.0
 1961,Climate,0,0,0.0
 1961,Education,10751,2668,946.92
 1961,Europe,2069,987,182.23
@@ -135,6 +152,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1961,NHS,1461,865,128.68
 1961,Northern Ireland,1920,673,169.11
 1961,Unemployment,1893,972,166.73
+1962,Artificial intelligence,0,0,0.0
 1962,Climate,0,0,0.0
 1962,Education,12130,3068,1176.85
 1962,Europe,2490,1442,241.58
@@ -143,6 +161,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1962,NHS,457,316,44.34
 1962,Northern Ireland,2715,798,263.41
 1962,Unemployment,3047,1413,295.62
+1963,Artificial intelligence,0,0,0.0
 1963,Climate,0,0,0.0
 1963,Education,12017,3301,1228.26
 1963,Europe,852,469,87.08
@@ -151,6 +170,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1963,NHS,349,228,35.67
 1963,Northern Ireland,1292,527,132.06
 1963,Unemployment,4170,1992,426.22
+1964,Artificial intelligence,0,0,0.0
 1964,Climate,0,0,0.0
 1964,Education,13647,3312,1293.47
 1964,Europe,389,241,36.87
@@ -159,6 +179,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1964,NHS,476,281,45.12
 1964,Northern Ireland,1406,562,133.26
 1964,Unemployment,1778,955,168.52
+1965,Artificial intelligence,0,0,0.0
 1965,Climate,0,0,0.0
 1965,Education,9987,2849,845.63
 1965,Europe,478,310,40.47
@@ -167,6 +188,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1965,NHS,340,224,28.79
 1965,Northern Ireland,1987,825,168.25
 1965,Unemployment,1202,677,101.78
+1966,Artificial intelligence,0,0,0.0
 1966,Climate,0,0,0.0
 1966,Education,11114,2827,1049.77
 1966,Europe,1096,610,103.52
@@ -175,6 +197,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1966,NHS,556,344,52.52
 1966,Northern Ireland,1473,665,139.13
 1966,Unemployment,2623,1134,247.75
+1967,Artificial intelligence,0,0,0.0
 1967,Climate,0,0,0.0
 1967,Education,9501,2923,778.38
 1967,Europe,1606,1125,131.57
@@ -183,6 +206,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1967,NHS,677,404,55.46
 1967,Northern Ireland,1612,762,132.06
 1967,Unemployment,2982,1481,244.3
+1968,Artificial intelligence,0,0,0.0
 1968,Climate,0,0,0.0
 1968,Education,9443,3115,787.39
 1968,Europe,512,357,42.69
@@ -191,6 +215,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1968,NHS,405,290,33.77
 1968,Northern Ireland,1120,614,93.39
 1968,Unemployment,2252,1112,187.78
+1969,Artificial intelligence,0,0,0.0
 1969,Climate,0,0,0.0
 1969,Education,9660,2925,854.16
 1969,Europe,992,629,87.71
@@ -199,6 +224,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1969,NHS,514,329,45.45
 1969,Northern Ireland,5494,1696,485.79
 1969,Unemployment,1418,755,125.38
+1970,Artificial intelligence,0,0,0.0
 1970,Climate,0,0,0.0
 1970,Education,9360,2440,1182.18
 1970,Europe,1128,663,142.47
@@ -207,6 +233,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1970,NHS,582,308,73.51
 1970,Northern Ireland,2361,930,298.2
 1970,Unemployment,1490,802,188.19
+1971,Artificial intelligence,0,0,0.0
 1971,Climate,0,0,0.0
 1971,Education,10781,3120,958.06
 1971,Europe,3630,2093,322.58
@@ -215,6 +242,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1971,NHS,471,267,41.86
 1971,Northern Ireland,4976,1399,442.19
 1971,Unemployment,7494,3039,665.96
+1972,Artificial intelligence,0,0,0.0
 1972,Climate,2,2,0.16
 1972,Education,8692,3123,675.05
 1972,Europe,3711,2264,288.21
@@ -223,6 +251,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1972,NHS,587,375,45.59
 1972,Northern Ireland,12131,3503,942.13
 1972,Unemployment,5468,2314,424.66
+1973,Artificial intelligence,0,0,0.0
 1973,Climate,0,0,0.0
 1973,Education,9601,2816,869.8
 1973,Europe,1672,1028,151.47
@@ -231,6 +260,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1973,NHS,787,417,71.3
 1973,Northern Ireland,10417,3041,943.72
 1973,Unemployment,2342,1238,212.17
+1974,Artificial intelligence,0,0,0.0
 1974,Climate,0,0,0.0
 1974,Education,8769,2181,962.94
 1974,Europe,1203,793,132.1
@@ -239,6 +269,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1974,NHS,803,352,88.18
 1974,Northern Ireland,7736,2120,849.5
 1974,Unemployment,1496,798,164.28
+1975,Artificial intelligence,2,2,0.17
 1975,Climate,0,0,0.0
 1975,Education,11237,2797,932.06
 1975,Europe,2191,1340,181.73
@@ -247,6 +278,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1975,NHS,1174,497,97.38
 1975,Northern Ireland,5580,1996,462.84
 1975,Unemployment,3754,1880,311.38
+1976,Artificial intelligence,0,0,0.0
 1976,Climate,0,0,0.0
 1976,Education,14711,4046,1095.0
 1976,Europe,1391,901,103.54
@@ -255,6 +287,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1976,NHS,1725,669,128.4
 1976,Northern Ireland,8649,2320,643.78
 1976,Unemployment,6099,2898,453.97
+1977,Artificial intelligence,46,15,4.1
 1977,Climate,0,0,0.0
 1977,Education,7948,2772,709.1
 1977,Europe,1715,1122,153.01
@@ -263,6 +296,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1977,NHS,492,257,43.9
 1977,Northern Ireland,5428,1982,484.27
 1977,Unemployment,5291,2399,472.05
+1978,Artificial intelligence,12,2,1.01
 1978,Climate,0,0,0.0
 1978,Education,10075,2954,849.19
 1978,Europe,1694,1082,142.78
@@ -271,6 +305,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1978,NHS,1763,750,148.6
 1978,Northern Ireland,8326,2376,701.77
 1978,Unemployment,5308,2375,447.4
+1979,Artificial intelligence,0,0,0.0
 1979,Climate,0,0,0.0
 1979,Education,10494,2718,1126.03
 1979,Europe,1114,708,119.53
@@ -279,6 +314,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1979,NHS,1295,595,138.96
 1979,Northern Ireland,6748,1893,724.08
 1979,Unemployment,2992,1569,321.05
+1980,Artificial intelligence,1,1,0.08
 1980,Climate,0,0,0.0
 1980,Education,12982,3722,1072.67
 1980,Europe,1566,1021,129.39
@@ -287,6 +323,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1980,NHS,1350,627,111.55
 1980,Northern Ireland,5615,1637,463.95
 1980,Unemployment,8182,3356,676.06
+1981,Artificial intelligence,7,5,0.61
 1981,Climate,0,0,0.0
 1981,Education,16054,3779,1396.95
 1981,Europe,1588,1057,138.18
@@ -295,6 +332,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1981,NHS,948,457,82.49
 1981,Northern Ireland,5537,1672,481.81
 1981,Unemployment,10539,3902,917.06
+1982,Artificial intelligence,2,2,0.17
 1982,Climate,0,0,0.0
 1982,Education,8933,3059,776.99
 1982,Europe,1728,1142,150.3
@@ -303,6 +341,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1982,NHS,1909,852,166.05
 1982,Northern Ireland,10252,2926,891.72
 1982,Unemployment,9642,3458,838.66
+1983,Artificial intelligence,0,0,0.0
 1983,Climate,0,0,0.0
 1983,Education,8547,2895,862.57
 1983,Europe,1344,881,135.64
@@ -311,6 +350,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1983,NHS,1849,829,186.6
 1983,Northern Ireland,5094,1685,514.09
 1983,Unemployment,7176,2808,724.21
+1984,Artificial intelligence,7,5,0.59
 1984,Climate,2,2,0.17
 1984,Education,11102,3376,930.48
 1984,Europe,1821,1137,152.62
@@ -319,6 +359,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1984,NHS,1761,681,147.59
 1984,Northern Ireland,7065,2198,592.13
 1984,Unemployment,6254,2605,524.16
+1985,Artificial intelligence,6,5,0.5
 1985,Climate,0,0,0.0
 1985,Education,10079,3491,844.69
 1985,Europe,1689,1126,141.55
@@ -327,6 +368,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1985,NHS,1303,661,109.2
 1985,Northern Ireland,5931,1839,497.06
 1985,Unemployment,6962,3026,583.46
+1986,Artificial intelligence,14,9,1.17
 1986,Climate,0,0,0.0
 1986,Education,14961,4289,1253.22
 1986,Europe,1885,1158,157.9
@@ -335,6 +377,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1986,NHS,1480,697,123.97
 1986,Northern Ireland,3382,1425,283.3
 1986,Unemployment,6520,2798,546.15
+1987,Artificial intelligence,1,1,0.1
 1987,Climate,0,0,0.0
 1987,Education,11356,3499,1125.57
 1987,Europe,1198,800,118.74
@@ -343,6 +386,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1987,NHS,1202,630,119.14
 1987,Northern Ireland,4362,1520,432.35
 1987,Unemployment,5188,2365,514.22
+1988,Artificial intelligence,7,7,0.56
 1988,Climate,16,10,1.27
 1988,Education,16952,4720,1349.29
 1988,Europe,1851,1183,147.33
@@ -351,6 +395,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1988,NHS,2655,1227,211.32
 1988,Northern Ireland,5777,2151,459.82
 1988,Unemployment,3514,1737,279.7
+1989,Artificial intelligence,2,2,0.16
 1989,Climate,244,133,19.37
 1989,Education,13682,4222,1086.0
 1989,Europe,2507,1660,198.99
@@ -359,6 +404,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1989,NHS,3165,1378,251.22
 1989,Northern Ireland,5073,1899,402.67
 1989,Unemployment,2918,1456,231.62
+1990,Artificial intelligence,2,2,0.17
 1990,Climate,303,164,25.12
 1990,Education,10906,3674,904.18
 1990,Europe,2734,1779,226.67
@@ -367,6 +413,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1990,NHS,2629,1321,217.96
 1990,Northern Ireland,4830,1817,400.44
 1990,Unemployment,1792,1084,148.57
+1991,Artificial intelligence,0,0,0.0
 1991,Climate,78,55,7.43
 1991,Education,11982,3485,1140.72
 1991,Europe,2505,1648,238.48
@@ -375,6 +422,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1991,NHS,2282,1081,217.25
 1991,Northern Ireland,4414,1705,420.23
 1991,Unemployment,3644,1593,346.92
+1992,Artificial intelligence,0,0,0.0
 1992,Climate,156,94,17.45
 1992,Education,14923,3623,1669.19
 1992,Europe,2788,1780,311.85
@@ -383,6 +431,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1992,NHS,1154,632,129.08
 1992,Northern Ireland,5373,1657,600.99
 1992,Unemployment,3895,1737,435.67
+1993,Artificial intelligence,3,3,0.27
 1993,Climate,77,55,6.89
 1993,Education,13291,3744,1189.97
 1993,Europe,3550,2418,317.84
@@ -391,6 +440,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1993,NHS,1292,644,115.68
 1993,Northern Ireland,5453,2117,488.22
 1993,Unemployment,4985,2344,446.32
+1994,Artificial intelligence,0,0,0.0
 1994,Climate,125,75,12.06
 1994,Education,13252,3865,1278.43
 1994,Europe,3592,2013,346.52
@@ -399,6 +449,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1994,NHS,2198,940,212.04
 1994,Northern Ireland,5779,1871,557.5
 1994,Unemployment,3101,1539,299.16
+1995,Artificial intelligence,2,2,0.19
 1995,Climate,162,61,15.13
 1995,Education,16034,4483,1497.68
 1995,Europe,3040,1850,283.95
@@ -407,6 +458,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1995,NHS,2841,1249,265.37
 1995,Northern Ireland,3824,1614,357.19
 1995,Unemployment,3727,1674,348.12
+1996,Artificial intelligence,1,1,0.09
 1996,Climate,141,76,12.56
 1996,Education,20920,5167,1862.77
 1996,Europe,3152,1963,280.66
@@ -415,6 +467,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1996,NHS,3315,1293,295.18
 1996,Northern Ireland,6535,2295,581.89
 1996,Unemployment,3166,1528,281.91
+1997,Artificial intelligence,0,0,0.0
 1997,Climate,250,126,27.63
 1997,Education,17150,4415,1895.47
 1997,Europe,2224,1406,245.8
@@ -423,6 +476,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1997,NHS,3447,1414,380.97
 1997,Northern Ireland,4730,1627,522.77
 1997,Unemployment,2748,1387,303.72
+1998,Artificial intelligence,1,1,0.08
 1998,Climate,260,156,21.81
 1998,Education,18240,5413,1530.27
 1998,Europe,2894,1967,242.8
@@ -431,6 +485,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1998,NHS,3403,1351,285.5
 1998,Northern Ireland,7201,3079,604.14
 1998,Unemployment,1861,1094,156.13
+1999,Artificial intelligence,1,1,0.09
 1999,Climate,497,246,44.54
 1999,Education,12129,3829,1086.89
 1999,Europe,2597,1713,232.72
@@ -439,6 +494,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 1999,NHS,3949,1515,353.87
 1999,Northern Ireland,4159,1777,372.69
 1999,Unemployment,1270,739,113.81
+2000,Artificial intelligence,0,0,0.0
 2000,Climate,634,330,57.24
 2000,Education,12410,3700,1120.41
 2000,Europe,1985,1319,179.21
@@ -447,6 +503,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2000,NHS,3853,1532,347.86
 2000,Northern Ireland,5468,2375,493.67
 2000,Unemployment,1038,615,93.71
+2001,Artificial intelligence,1,1,0.11
 2001,Climate,506,310,55.57
 2001,Education,12604,3216,1384.27
 2001,Europe,2174,1391,238.77
@@ -455,6 +512,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2001,NHS,3276,1250,359.8
 2001,Northern Ireland,3683,1490,404.5
 2001,Unemployment,1034,617,113.56
+2002,Artificial intelligence,0,0,0.0
 2002,Climate,479,232,51.45
 2002,Education,15234,4073,1636.4
 2002,Europe,1533,1096,164.67
@@ -463,6 +521,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2002,NHS,4480,1781,481.23
 2002,Northern Ireland,4139,1649,444.6
 2002,Unemployment,908,525,97.54
+2003,Artificial intelligence,0,0,0.0
 2003,Climate,284,175,29.72
 2003,Education,13696,3973,1433.28
 2003,Europe,1972,1287,206.37
@@ -471,6 +530,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2003,NHS,4462,1712,466.95
 2003,Northern Ireland,5097,2031,533.4
 2003,Unemployment,742,485,77.65
+2004,Artificial intelligence,0,0,0.0
 2004,Climate,707,371,71.8
 2004,Education,15750,4331,1599.5
 2004,Europe,1579,1056,160.36
@@ -479,6 +539,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2004,NHS,3367,1391,341.94
 2004,Northern Ireland,2824,1329,286.79
 2004,Unemployment,846,540,85.92
+2005,Artificial intelligence,0,0,0.0
 2005,Climate,1568,707,193.16
 2005,Education,10765,3266,1326.11
 2005,Europe,1734,1111,213.61
@@ -487,6 +548,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2005,NHS,2674,1205,329.4
 2005,Northern Ireland,3813,1632,469.71
 2005,Unemployment,892,559,109.88
+2006,Artificial intelligence,6,4,0.67
 2006,Climate,2543,1133,283.02
 2006,Education,12343,3958,1373.72
 2006,Europe,1320,911,146.91
@@ -495,6 +557,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2006,NHS,5074,2076,564.71
 2006,Northern Ireland,4589,1865,510.73
 2006,Unemployment,629,430,70.0
+2007,Artificial intelligence,1,1,0.11
 2007,Climate,2440,1076,256.28
 2007,Education,12977,4144,1363.03
 2007,Europe,1370,973,143.9
@@ -503,6 +566,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2007,NHS,3653,1715,383.69
 2007,Northern Ireland,2309,1095,242.52
 2007,Unemployment,668,435,70.16
+2008,Artificial intelligence,0,0,0.0
 2008,Climate,2975,1444,302.05
 2008,Education,11057,3838,1122.62
 2008,Europe,3324,1956,337.49
@@ -511,6 +575,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2008,NHS,2490,1023,252.81
 2008,Northern Ireland,1405,733,142.65
 2008,Unemployment,1120,655,113.71
+2009,Artificial intelligence,0,0,0.0
 2009,Climate,2275,1138,244.03
 2009,Education,11583,3855,1242.46
 2009,Europe,1059,754,113.59
@@ -519,6 +584,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2009,NHS,2599,1171,278.78
 2009,Northern Ireland,1964,923,210.67
 2009,Unemployment,2291,1215,245.75
+2010,Artificial intelligence,1,1,0.11
 2010,Climate,1127,690,119.27
 2010,Education,18299,5824,1936.54
 2010,Europe,1253,871,132.6
@@ -527,6 +593,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2010,NHS,2578,1211,272.82
 2010,Northern Ireland,3297,1356,348.91
 2010,Unemployment,1900,1169,201.07
+2011,Artificial intelligence,0,0,0.0
 2011,Climate,1100,702,107.89
 2011,Education,13525,4947,1326.57
 2011,Europe,2381,1533,233.53
@@ -535,6 +602,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2011,NHS,4970,2064,487.47
 2011,Northern Ireland,2347,1291,230.2
 2011,Unemployment,3082,1718,302.29
+2012,Artificial intelligence,1,1,0.11
 2012,Climate,817,546,87.67
 2012,Education,7692,3417,825.37
 2012,Europe,1706,1092,183.06
@@ -543,6 +611,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2012,NHS,5044,1996,541.23
 2012,Northern Ireland,3151,1324,338.11
 2012,Unemployment,2222,1348,238.43
+2013,Artificial intelligence,0,0,0.0
 2013,Climate,844,550,81.25
 2013,Education,10694,4301,1029.51
 2013,Europe,2173,1397,209.2
@@ -551,6 +620,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2013,NHS,4037,1882,388.64
 2013,Northern Ireland,4639,1810,446.6
 2013,Unemployment,1989,1207,191.48
+2014,Artificial intelligence,0,0,0.0
 2014,Climate,913,542,93.52
 2014,Education,10920,4239,1118.58
 2014,Europe,1755,1221,179.77
@@ -559,6 +629,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2014,NHS,5167,2086,529.28
 2014,Northern Ireland,3921,1756,401.64
 2014,Unemployment,1942,1180,198.93
+2015,Artificial intelligence,0,0,0.0
 2015,Climate,1578,780,172.0
 2015,Education,12198,4376,1329.54
 2015,Europe,2068,1306,225.41
@@ -567,6 +638,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2015,NHS,5775,2444,629.46
 2015,Northern Ireland,5106,1961,556.54
 2015,Unemployment,1516,958,165.24
+2016,Artificial intelligence,14,11,1.37
 2016,Climate,1095,554,107.25
 2016,Education,16981,5459,1663.25
 2016,Europe,6723,4100,658.5
@@ -575,6 +647,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2016,NHS,6185,2635,605.81
 2016,Northern Ireland,3605,1748,353.1
 2016,Unemployment,555,439,54.36
+2017,Artificial intelligence,67,54,7.59
 2017,Climate,366,256,41.48
 2017,Education,12424,4429,1407.99
 2017,Europe,11171,6211,1265.99
@@ -583,6 +656,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2017,NHS,4281,2131,485.16
 2017,Northern Ireland,5248,2286,594.75
 2017,Unemployment,589,464,66.75
+2018,Artificial intelligence,194,119,18.29
 2018,Climate,557,335,52.52
 2018,Education,12033,4745,1134.63
 2018,Europe,11855,6644,1117.84
@@ -591,6 +665,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2018,NHS,5396,2645,508.81
 2018,Northern Ireland,7226,3032,681.36
 2018,Unemployment,556,412,52.43
+2019,Artificial intelligence,84,58,8.91
 2019,Climate,2823,1325,299.49
 2019,Education,12725,4406,1349.97
 2019,Europe,14441,7688,1532.01
@@ -599,6 +674,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2019,NHS,4215,2194,447.16
 2019,Northern Ireland,8873,3489,941.32
 2019,Unemployment,395,294,41.9
+2020,Artificial intelligence,87,76,8.5
 2020,Climate,2326,1249,227.23
 2020,Education,12699,4940,1240.58
 2020,Europe,4963,2854,484.84
@@ -607,6 +683,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2020,NHS,6741,3297,658.53
 2020,Northern Ireland,6849,2790,669.09
 2020,Unemployment,765,575,74.73
+2021,Artificial intelligence,126,88,12.35
 2021,Climate,2787,1548,273.18
 2021,Education,14847,5141,1455.28
 2021,Europe,2414,1568,236.62
@@ -615,6 +692,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2021,NHS,6528,3141,639.86
 2021,Northern Ireland,5339,2109,523.32
 2021,Unemployment,690,483,67.63
+2022,Artificial intelligence,128,80,12.76
 2022,Climate,2123,1206,211.68
 2022,Education,10075,3933,1004.56
 2022,Europe,2573,1604,256.55
@@ -623,6 +701,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2022,NHS,4949,2276,493.46
 2022,Northern Ireland,7212,2587,719.1
 2022,Unemployment,441,339,43.97
+2023,Artificial intelligence,1122,374,123.71
 2023,Climate,2480,1290,273.43
 2023,Education,11868,4273,1308.5
 2023,Europe,2124,1312,234.18
@@ -631,6 +710,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2023,NHS,4908,2135,541.13
 2023,Northern Ireland,5598,1844,617.21
 2023,Unemployment,360,248,39.69
+2024,Artificial intelligence,905,372,102.86
 2024,Climate,1639,1005,186.28
 2024,Education,11689,4071,1328.51
 2024,Europe,1117,737,126.95
@@ -639,6 +719,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2024,NHS,5631,2638,639.99
 2024,Northern Ireland,4811,1888,546.79
 2024,Unemployment,275,219,31.26
+2025,Artificial intelligence,1679,797,155.35
 2025,Climate,1599,1058,147.95
 2025,Education,16195,6024,1498.47
 2025,Europe,1379,884,127.59
@@ -647,6 +728,7 @@ year,topic,mentions,speeches_mentioning,per_million_words
 2025,NHS,6055,3131,560.25
 2025,Northern Ireland,4155,2038,384.45
 2025,Unemployment,646,481,59.77
+2026,Artificial intelligence,2318,958,243.74
 2026,Climate,1520,999,159.83
 2026,Education,10840,4744,1139.82
 2026,Europe,1643,995,172.76
