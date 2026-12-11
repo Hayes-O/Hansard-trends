@@ -110,11 +110,14 @@ def count_speeches(
     for topic in topics:
         result.topics.setdefault(topic.name, TopicCount())
         result.examples.setdefault(topic.name, [])
+    patterns = [(topic, topic.pattern_for(year)) for topic in topics]
     for speech in speeches:
         result.speeches += 1
         result.words += count_words(speech.text)
-        for topic in topics:
-            matches = list(topic.pattern.finditer(speech.text))
+        for topic, pattern in patterns:
+            if pattern is None:  # none of this topic's terms apply in this year
+                continue
+            matches = list(pattern.finditer(speech.text))
             if not matches:
                 continue
             counts = result.topics[topic.name]

@@ -37,7 +37,7 @@ def site_data(
     coverage = coverage.assign(year=coverage["year"].astype(int)).set_index("year")
     yearly = yearly.assign(year=yearly["year"].astype(int))
 
-    terms = {t.name: list(t.terms) for t in config.topics} if config else {}
+    terms = {t.name: t.labels for t in config.topics} if config else {}
     topic_names = list(terms) or sorted(yearly["topic"].unique())
 
     topics: dict[str, Any] = {}

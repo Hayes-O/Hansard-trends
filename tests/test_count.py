@@ -67,3 +67,14 @@ def test_count_year_reads_files_and_skips_broken_ones(tmp_path, config):
     assert result.unreadable_files == 1
     assert result.topics["Housing"].mentions == 2  # from version b only
     assert result.topics["Climate"].mentions == 1
+
+
+def test_year_limited_term_is_only_counted_in_its_years():
+    from hansard_trends.config import build_topic
+
+    topic = build_topic("AI", ["artificial intelligence", {"term": "AI", "from": 2010}])
+    early = count_speeches(1965, [speech("AI for cattle.")], [topic])
+    late = count_speeches(2020, [speech("AI for chatbots.")], [topic])
+    assert early.topics["AI"].mentions == 0
+    assert early.examples["AI"] == []
+    assert late.topics["AI"].mentions == 1

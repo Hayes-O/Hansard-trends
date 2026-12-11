@@ -55,6 +55,10 @@ flowchart LR
   - Matching ignores capitals and treats spaces and hyphens alike. The exception is a
     term written entirely in capitals, such as `AI`: it only matches capitals, so it
     doesn't also count the word "ai" in other text.
+  - A term can be limited to certain years, written as `{ term = "AI", from = 2010 }`
+    (or `until = 1990`). "AI" is only counted from 2010, because in earlier debates it
+    mostly meant artificial insemination. The website lists each topic's terms, including
+    these limits.
   - A trailing `*` matches any ending, so `immigra*` matches immigration and immigrants.
 - **Fair comparison.** Parliament sits for different lengths of time each year. So counts
   are shown as **mentions per million words spoken**, or as the **share of speeches**

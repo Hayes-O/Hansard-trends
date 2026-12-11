@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -15,12 +15,51 @@ class ConfigError(ValueError):
 
 
 @dataclass(frozen=True)
+class Term:
+    """A word or phrase, optionally counted only from or until a given year."""
+
+    text: str
+    start: int | None = None
+    end: int | None = None
+
+    def applies_to(self, year: int) -> bool:
+        return (self.start is None or year >= self.start) and (self.end is None or year <= self.end)
+
+    @property
+    def label(self) -> str:
+        """How the term is shown on the website, e.g. ``AI (from 2010)``."""
+
+        if self.start and self.end:
+            return f"{self.text} ({self.start}-{self.end})"
+        if self.start:
+            return f"{self.text} (from {self.start})"
+        if self.end:
+            return f"{self.text} (until {self.end})"
+        return self.text
+
+
+@dataclass(frozen=True)
 class Topic:
     """A named topic and the words or phrases that count as a mention of it."""
 
     name: str
-    terms: tuple[str, ...]
-    pattern: re.Pattern[str]
+    terms: tuple[Term, ...]
+    pattern: re.Pattern[str]  # all terms, whatever their years
+    _by_year: dict[int, re.Pattern[str] | None] = field(
+        default_factory=dict, compare=False, repr=False
+    )
+
+    @property
+    def labels(self) -> list[str]:
+        return [t.label for t in self.terms]
+
+    def pattern_for(self, year: int) -> re.Pattern[str] | None:
+        """The pattern for the terms that apply in ``year`` (``None`` if none do)."""
+
+        if year not in self._by_year:
+            active = [t.text for t in self.terms if t.applies_to(year)]
+            self._by_year[year] = _compile(active) if active else None
+        return self._by_year[year]
 
 
 @dataclass(frozen=True)
@@ -63,13 +102,38 @@ def term_to_regex(term: str) -> str:
     return f"(?-i:{regex})" if exact else regex
 
 
-def build_topic(name: str, terms: list[str]) -> Topic:
-    """Create a :class:`Topic`, compiling its terms into one pattern."""
+def _compile(texts: list[str]) -> re.Pattern[str]:
+    return re.compile("|".join(f"(?:{term_to_regex(t)})" for t in texts), re.IGNORECASE)
 
-    if not isinstance(terms, list) or not terms or not all(isinstance(t, str) for t in terms):
+
+def _parse_term(topic: str, item: Any) -> Term:
+    """A term is a string, or a table such as ``{ term = "AI", from = 2010 }``."""
+
+    if isinstance(item, str):
+        return Term(item)
+    if isinstance(item, dict) and isinstance(item.get("term"), str):
+        unknown = set(item) - {"term", "from", "until"}
+        if unknown:
+            raise ConfigError(f"Topic {topic!r}: unknown setting(s) {sorted(unknown)}")
+        start, end = item.get("from"), item.get("until")
+        for value in (start, end):
+            if value is not None and not isinstance(value, int):
+                raise ConfigError(f"Topic {topic!r}: 'from' and 'until' must be years")
+        if start is not None and end is not None and end < start:
+            raise ConfigError(f"Topic {topic!r}: 'until' is before 'from' for {item['term']!r}")
+        return Term(item["term"], start, end)
+    raise ConfigError(
+        f'Topic {topic!r}: each term must be text, or a table like {{ term = "AI", from = 2010 }}'
+    )
+
+
+def build_topic(name: str, terms: list[Any]) -> Topic:
+    """Create a :class:`Topic` from its list of terms."""
+
+    if not isinstance(terms, list) or not terms:
         raise ConfigError(f"Topic {name!r} needs a list of words or phrases")
-    pattern = re.compile("|".join(f"(?:{term_to_regex(t)})" for t in terms), re.IGNORECASE)
-    return Topic(name=name, terms=tuple(terms), pattern=pattern)
+    parsed = tuple(_parse_term(name, item) for item in terms)
+    return Topic(name=name, terms=parsed, pattern=_compile([t.text for t in parsed]))
 
 
 def config_from_dict(data: dict[str, Any], today: date | None = None) -> Config:

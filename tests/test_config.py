@@ -35,6 +35,41 @@ def test_term_matching(term, text, matches):
     assert bool(re.search(term_to_regex(term), text, re.IGNORECASE)) is matches
 
 
+def test_terms_can_be_limited_to_years():
+    from hansard_trends.config import build_topic
+
+    topic = build_topic("AI", ["artificial intelligence", {"term": "AI", "from": 2010}])
+    text = "Artificial intelligence and AI."
+    assert len(topic.pattern_for(1965).findall(text)) == 1  # "AI" not counted yet
+    assert len(topic.pattern_for(2015).findall(text)) == 2
+    assert topic.labels == ["artificial intelligence", "AI (from 2010)"]
+
+
+def test_topic_with_no_terms_in_a_year_counts_nothing():
+    from hansard_trends.config import build_topic
+
+    topic = build_topic("New", [{"term": "brexit", "from": 2012}, {"term": "eu", "until": 1990}])
+    assert topic.pattern_for(2000) is None
+    assert topic.labels == ["brexit (from 2012)", "eu (until 1990)"]
+
+
+@pytest.mark.parametrize(
+    "item",
+    [
+        {"term": "AI", "from": "2010"},
+        {"term": "AI", "since": 2010},
+        {"term": "AI", "from": 2010, "until": 2000},
+        {"from": 2010},
+        5,
+    ],
+)
+def test_bad_term_tables_are_rejected(item):
+    from hansard_trends.config import build_topic
+
+    with pytest.raises(ConfigError):
+        build_topic("X", [item])
+
+
 def test_capital_terms_combine_with_ordinary_ones():
     from hansard_trends.config import build_topic
 
