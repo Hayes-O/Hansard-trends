@@ -2,6 +2,7 @@
 # counts for the topic. Matching ignores capitals and treats spaces and hyphens alike,
 # so "net zero" also matches "Net-Zero". A * at the end matches any ending:
 # "immigra*" matches immigration, immigrant, immigrants...
+# A term written entirely in capitals, such as "AI", only matches capitals.
 #
 # Edit, add or remove topics, then re-run the counts (see README).
 
@@ -18,3 +19,4 @@ start = 1945
 "Europe" = ["common market", "european economic community", "european community", "european union", "brexit"]
 "Education" = ["education", "school*", "universit*"]
 "Unemployment" = ["unemploy*", "jobless"]
+"Artificial intelligence" = ["artificial intelligence", "AI", "machine learning", "chatbot*", "large language model*", "deepfake*"]

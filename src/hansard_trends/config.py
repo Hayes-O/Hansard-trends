@@ -36,20 +36,31 @@ class Config:
         return range(self.start_year, self.end_year + 1)
 
 
+def is_exact_case(term: str) -> bool:
+    """True for terms written in capitals, such as ``AI``: these match capitals only."""
+
+    letters = [c for c in term if c.isalpha()]
+    return bool(letters) and all(c.isupper() for c in letters)
+
+
 def term_to_regex(term: str) -> str:
     """Turn one term into a regular expression.
 
-    Words are matched whole and without regard to capitals; spaces and hyphens
-    between words are interchangeable; a trailing ``*`` matches any ending.
+    Words are matched whole; spaces and hyphens between words are
+    interchangeable; a trailing ``*`` matches any ending. Capitals are ignored,
+    except in terms written entirely in capitals (``AI``), which only match
+    capitals, so that ``AI`` does not also match the word "ai" in other text.
     """
 
-    cleaned = term.strip().lower()
+    exact = is_exact_case(term)
+    cleaned = term.strip() if exact else term.strip().lower()
     if not cleaned or cleaned == "*":
         raise ConfigError(f"Empty search term: {term!r}")
     wildcard = cleaned.endswith("*")
     words = re.split(r"[\s-]+", cleaned.rstrip("*").strip())
     body = r"[\s-]+".join(re.escape(word) for word in words)
-    return rf"\b{body}\w*" if wildcard else rf"\b{body}\b"
+    regex = rf"\b{body}\w*" if wildcard else rf"\b{body}\b"
+    return f"(?-i:{regex})" if exact else regex
 
 
 def build_topic(name: str, terms: list[str]) -> Topic:

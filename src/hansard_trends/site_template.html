@@ -48,8 +48,8 @@
 <body>
 <header>
   <h1>{{TITLE}}</h1>
-  <p class="lede">How often has the House of Commons talked about housing, Europe, the NHS or
-    Northern Ireland since 1945? Every speech in Hansard, counted year by year.</p>
+  <p class="lede">How often has the House of Commons talked about housing, Europe, the NHS,
+    Northern Ireland or artificial intelligence since 1945? Every speech in Hansard, counted year by year.</p>
   <p class="meta" id="meta"></p>
   <div class="stats" id="stats"></div>
 </header>
@@ -64,11 +64,19 @@
         <option value="share_of_speeches">Share of speeches mentioning the topic (%)</option>
       </select>
     </label>
+    <label>Show
+      <select id="smoothing">
+        <option value="1">Each year</option>
+        <option value="3">3-year average</option>
+      </select>
+    </label>
   </div>
   <div id="trend" class="chart" role="img" aria-label="Line chart of topic mentions by year"></div>
   <p class="note">Counts are of the words and phrases listed for each topic (hover over a
     topic button to see them). They are divided by the number of words spoken that year, because
-    Parliament sat for different lengths of time each year.</p>
+    Parliament sat for different lengths of time each year. The 3-year average smooths out
+    one-off spikes to show longer trends; it lowers and widens peaks, so hover over a year to see
+    its actual figure. The downloadable data is never smoothed.</p>
 
   <h2>What was actually said</h2>
   <div class="controls">
@@ -90,7 +98,8 @@
   <p><b>Method.</b> Speeches from the House of Commons main chamber, one file per sitting day,
     from the <a href="https://parser.theyworkforyou.com/hansard.html">Parliament Parser</a> project
     run by mySociety. Older years come from scanned volumes and may contain typing errors.
-    A term is counted every time it appears; capitals are ignored.</p>
+    A term is counted every time it appears. Capitals are ignored, except for terms written in
+    capitals such as "AI", which only match capitals.</p>
   <p><b>Limitations.</b> Word counts measure attention, not opinion. Words change meaning over
     time, and a term can be used in an unrelated sense. Check the quotes before drawing conclusions.</p>
   <p>Contains Parliamentary information licensed under the
@@ -156,7 +165,21 @@
 
   // Trend chart
   const measure = document.getElementById("measure");
+  const smoothing = document.getElementById("smoothing");
   measure.addEventListener("change", drawTrend);
+  smoothing.addEventListener("change", drawTrend);
+
+  // Average each year with its neighbours (window of 3 = the year before and after).
+  // At the first and last year, and next to gaps, only the years that exist are used.
+  function smooth(values, span) {
+    if (span <= 1) return values;
+    const half = Math.floor(span / 2);
+    return values.map((v, i) => {
+      if (v === null) return null;
+      const near = values.slice(Math.max(0, i - half), i + half + 1).filter((x) => x !== null);
+      return Math.round(near.reduce((a, b) => a + b, 0) / near.length * 10) / 10;
+    });
+  }
   function series(name) {
     const t = data.topics[name];
     if (measure.value === "share_of_speeches") {
@@ -168,18 +191,26 @@
   }
   function drawTrend() {
     const perMillion = measure.value === "per_million_words";
-    const traces = names.filter((n) => shown.has(n)).map((name) => ({
-      x: years, y: series(name), name, type: "scatter", mode: "lines",
-      line: { color: colour[name], width: 2.5 },
-      customdata: data.topics[name].mentions,
-      hovertemplate: perMillion
-        ? "%{x}: %{y:.1f} per million words<br>%{customdata:,} mentions<extra>%{fullData.name}</extra>"
-        : "%{x}: %{y:.1f}% of speeches<extra>%{fullData.name}</extra>",
-    }));
+    const span = Number(smoothing.value);
+    const unit = perMillion ? " per million words" : "% of speeches";
+    const traces = names.filter((n) => shown.has(n)).map((name) => {
+      const yearly = series(name);
+      // The hover box always shows the real figure for the year, even when smoothed.
+      const custom = yearly.map((v, i) => [v, data.topics[name].mentions[i]]);
+      const actual = "%{customdata[0]:.1f}" + unit + "<br>%{customdata[1]:,} mentions";
+      return {
+        x: years, y: smooth(yearly, span), name, type: "scatter", mode: "lines",
+        line: { color: colour[name], width: 2.5 }, customdata: custom,
+        hovertemplate: span > 1
+          ? "%{x}: %{y:.1f} (3-year average)<br>this year: " + actual + "<extra>%{fullData.name}</extra>"
+          : "%{x}: " + actual + "<extra>%{fullData.name}</extra>",
+      };
+    });
     Plotly.react("trend", traces, {
       font: plotFont, margin: { t: 10, r: 10, b: 40, l: 60 }, hovermode: "x unified",
       legend: { orientation: "h", y: -0.15 },
-      yaxis: { title: perMillion ? "per million words" : "% of speeches", rangemode: "tozero",
+      yaxis: { title: (perMillion ? "per million words" : "% of speeches") +
+                      (span > 1 ? " (3-year average)" : ""), rangemode: "tozero",
                gridcolor: "#eef1f4" },
       xaxis: { gridcolor: "#eef1f4" },
     }, { displayModeBar: false, responsive: true });

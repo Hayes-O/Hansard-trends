@@ -14,7 +14,9 @@ updates the counts and rebuilds the site, with no manual steps.
 ## What the site shows
 
 - **Mentions over time:** a line for each topic, in mentions per million words spoken,
-  or as the share of speeches that mention it. You can switch topics on and off.
+  or as the share of speeches that mention it. You can switch topics on and off, and
+  show each year or a 3-year average. The average makes long trends easier to see;
+  hovering always shows the year's actual figure, and the data files are never smoothed.
 - **What was actually said:** real quotes for each topic and decade, with a link to the
   full debate, so every trend can be checked against the source.
 - **How complete is the data:** sitting days, speeches and words found for each year, so
@@ -50,7 +52,9 @@ flowchart LR
 - **The start year.** Counts start in 1945. The data goes back further, but 1945 is a
   clear historical starting point and avoids the interwar years, which were added later.
 - **Topics.** Each topic is a list of words and phrases in `config/topics.toml`:
-  - Matching ignores capitals and treats spaces and hyphens alike.
+  - Matching ignores capitals and treats spaces and hyphens alike. The exception is a
+    term written entirely in capitals, such as `AI`: it only matches capitals, so it
+    doesn't also count the word "ai" in other text.
   - A trailing `*` matches any ending, so `immigra*` matches immigration and immigrants.
 - **Fair comparison.** Parliament sits for different lengths of time each year. So counts
   are shown as **mentions per million words spoken**, or as the **share of speeches**

@@ -23,12 +23,24 @@ def test_shipped_topics_file_loads():
         ("immigra*", "immigrants arrived", True),
         ("immigra*", "emigration", False),
         ("nhs", "the N.H.S.", False),
+        ("AI", "regulating AI safely", True),  # capitals: exact case
+        ("AI", "the word ai in lower case", False),
+        ("AI", "AIDS research", False),  # whole words only
+        ("AI", "Ai Weiwei", False),
     ],
 )
 def test_term_matching(term, text, matches):
     import re
 
     assert bool(re.search(term_to_regex(term), text, re.IGNORECASE)) is matches
+
+
+def test_capital_terms_combine_with_ordinary_ones():
+    from hansard_trends.config import build_topic
+
+    topic = build_topic("AI", ["artificial intelligence", "AI"])
+    text = "Artificial Intelligence and AI, but not ai or Ai."
+    assert len(topic.pattern.findall(text)) == 2
 
 
 def test_end_year_is_capped_at_this_year():
