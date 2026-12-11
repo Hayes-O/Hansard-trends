@@ -1,0 +1,53 @@
+from datetime import date
+
+import pytest
+
+from hansard_trends.config import ConfigError, config_from_dict, load_config, term_to_regex
+from tests.conftest import ROOT
+
+
+def test_shipped_topics_file_loads():
+    cfg = load_config(ROOT / "config" / "topics.toml", today=date(2026, 6, 1))
+    assert cfg.start_year == 1945
+    assert cfg.end_year == 2026
+    assert "Northern Ireland" in [t.name for t in cfg.topics]
+
+
+@pytest.mark.parametrize(
+    ("term", "text", "matches"),
+    [
+        ("housing", "Housing policy", True),
+        ("housing", "warehousing", False),  # whole words only
+        ("net zero", "a Net-Zero target", True),  # hyphen or space
+        ("net zero", "net\nzero", True),
+        ("immigra*", "immigrants arrived", True),
+        ("immigra*", "emigration", False),
+        ("nhs", "the N.H.S.", False),
+    ],
+)
+def test_term_matching(term, text, matches):
+    import re
+
+    assert bool(re.search(term_to_regex(term), text, re.IGNORECASE)) is matches
+
+
+def test_end_year_is_capped_at_this_year():
+    cfg = config_from_dict({"topics": {"A": ["a"]}, "years": {"end": 2100}}, date(2026, 1, 1))
+    assert cfg.end_year == 2026
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        {},
+        {"topics": {}},
+        {"topics": {"A": "not a list"}},
+        {"topics": {"A": []}},
+        {"topics": {"A": ["*"]}},
+        {"topics": {"A": ["a"]}, "years": {"start": 1900}},
+        {"topics": {"A": ["a"]}, "years": {"start": 2000, "end": 1990}},
+    ],
+)
+def test_bad_config_is_rejected(data):
+    with pytest.raises(ConfigError):
+        config_from_dict(data, date(2026, 1, 1))

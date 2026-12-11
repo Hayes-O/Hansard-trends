@@ -1,0 +1,56 @@
+# Downloads Hansard debate files with rsync, counts the topics, saves the small
+# results files and rebuilds the website in docs/. Raw files are deleted after
+# each year is counted, so nothing large is ever committed.
+#
+# Runs by itself once a month (this year and last year), or by hand from the
+# Actions tab with any range of years, e.g. "1945-1954" for the first fill.
+name: update data and site
+
+on:
+  schedule:
+    - cron: "23 4 3 * *" # 04:23 UTC on the 3rd of every month
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Years to (re)count: e.g. 1945-1954, 2001, recent, or all"
+        required: true
+        default: "recent"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data # never run two updates at once
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      YEARS: ${{ inputs.years || 'recent' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e .
+      - name: Check rsync
+        run: rsync --version | head -1
+      - name: Download and count
+        run: hansard-trends update --years "$YEARS"
+      - name: Build the website
+        run: hansard-trends site
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results docs
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Update data ($YEARS)"
+            git push
+          fi

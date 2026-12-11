@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"></script>
+<style>
+  :root { --ink: #1f2328; --muted: #57606a; --line: #d8dee4; --bg: #ffffff; --soft: #f6f8fa;
+          --accent: #0b5cad; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--ink);
+         background: var(--bg); line-height: 1.55; }
+  header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+  header { padding-top: 2.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 2.1rem; margin: 0 0 0.4rem; letter-spacing: -0.01em; }
+  h2 { font-size: 1.35rem; margin: 2.5rem 0 0.5rem; }
+  .lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 46rem; }
+  .meta, .note, label, select, button, .chips, footer, .stat { font-family: system-ui, sans-serif; }
+  .meta { font-size: 0.85rem; color: var(--muted); margin-top: 0.8rem; }
+  .note { font-size: 0.9rem; color: var(--muted); max-width: 46rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center;
+              margin: 1rem 0 0.25rem; font-size: 0.9rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip { border: 1px solid var(--line); background: var(--soft); border-radius: 999px;
+          padding: 0.25rem 0.75rem; font-size: 0.85rem; cursor: pointer; color: var(--ink); }
+  .chip[aria-pressed="true"] { color: #fff; border-color: transparent; }
+  .chart { width: 100%; height: 440px; }
+  .chart.small { height: 300px; }
+  select { font-size: 0.9rem; padding: 0.25rem 0.4rem; border: 1px solid var(--line);
+           border-radius: 6px; background: #fff; }
+  .quotes { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.9rem; }
+  .quotes li { border-left: 3px solid var(--accent); background: var(--soft);
+               padding: 0.7rem 1rem; border-radius: 0 6px 6px 0; }
+  .quotes blockquote { margin: 0 0 0.35rem; font-size: 1.02rem; }
+  .quotes .who { font-family: system-ui, sans-serif; font-size: 0.82rem; color: var(--muted); }
+  .quotes a { color: var(--accent); }
+  .stats { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.2rem 0 0; }
+  .stat { background: var(--soft); border-radius: 8px; padding: 0.6rem 1rem; min-width: 9rem; }
+  .stat b { display: block; font-size: 1.3rem; }
+  .stat span { font-size: 0.8rem; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem;
+           padding-bottom: 3rem; font-size: 0.85rem; color: var(--muted); }
+  footer a, .note a { color: var(--accent); }
+  .empty { font-family: system-ui, sans-serif; color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{TITLE}}</h1>
+  <p class="lede">How often has the House of Commons talked about housing, Europe, the NHS or
+    Northern Ireland since 1945? Every speech in Hansard, counted year by year.</p>
+  <p class="meta" id="meta"></p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<main>
+  <h2>Mentions over time</h2>
+  <div class="controls">
+    <div class="chips" id="chips" aria-label="Topics to show"></div>
+    <label>Measure
+      <select id="measure">
+        <option value="per_million_words">Mentions per million words spoken</option>
+        <option value="share_of_speeches">Share of speeches mentioning the topic (%)</option>
+      </select>
+    </label>
+  </div>
+  <div id="trend" class="chart" role="img" aria-label="Line chart of topic mentions by year"></div>
+  <p class="note">Counts are of the words and phrases listed for each topic (hover over a
+    topic button to see them). They are divided by the number of words spoken that year, because
+    Parliament sat for different lengths of time each year.</p>
+
+  <h2>What was actually said</h2>
+  <div class="controls">
+    <label>Topic <select id="ex-topic"></select></label>
+    <label>Decade <select id="ex-decade"></select></label>
+  </div>
+  <ul class="quotes" id="quotes"></ul>
+  <p class="note">A few speeches per decade, picked by a fixed rule rather than by hand, so they
+    show typical uses of the words, including ones that are not about the topic at all.</p>
+
+  <h2>How complete is the data?</h2>
+  <div id="coverage" class="chart small" role="img" aria-label="Bar chart of sitting days per year"></div>
+  <p class="note">Sitting days and words found for each year. A dip usually means a short session
+    (for example an election year), not missing data; files that could not be read are counted in
+    the hover text.</p>
+</main>
+
+<footer>
+  <p><b>Method.</b> Speeches from the House of Commons main chamber, one file per sitting day,
+    from the <a href="https://parser.theyworkforyou.com/hansard.html">Parliament Parser</a> project
+    run by mySociety. Older years come from scanned volumes and may contain typing errors.
+    A term is counted every time it appears; capitals are ignored.</p>
+  <p><b>Limitations.</b> Word counts measure attention, not opinion. Words change meaning over
+    time, and a term can be used in an unrelated sense. Check the quotes before drawing conclusions.</p>
+  <p>Contains Parliamentary information licensed under the
+    <a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Open
+    Parliament Licence v3.0</a>.</p>
+</footer>
+
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+(function () {
+  const data = JSON.parse(document.getElementById("data").textContent);
+  const palette = ["#0b5cad", "#d1495b", "#2a9d8f", "#e9a23b", "#6a4c93",
+                   "#3d405b", "#8ab17d", "#c0631d", "#457b9d", "#b5179e"];
+  const names = Object.keys(data.topics);
+  const colour = Object.fromEntries(names.map((n, i) => [n, palette[i % palette.length]]));
+  const shown = new Set(names.slice(0, 4));
+  const fmt = (n) => n.toLocaleString("en-GB");
+  const plotFont = { family: "system-ui, sans-serif", size: 12, color: "#1f2328" };
+
+  // Header line and headline numbers
+  const years = data.years;
+  const meta = document.getElementById("meta");
+  meta.textContent = years.length
+    ? `${years[0]}–${years[years.length - 1]} · updated ${data.generated}`
+    : "No data yet.";
+  const total = (key) => data.coverage[key].reduce((a, b) => a + b, 0);
+  const stats = [
+    [fmt(total("sitting_days")), "sitting days"],
+    [fmt(total("speeches")), "speeches"],
+    [total("words") >= 1e6 ? fmt(Math.round(total("words") / 1e6)) + " million"
+                            : fmt(total("words")), "words read"],
+  ];
+  const statBox = document.getElementById("stats");
+  for (const [value, label] of stats) {
+    const div = document.createElement("div");
+    div.className = "stat";
+    const b = document.createElement("b"); b.textContent = value;
+    const span = document.createElement("span"); span.textContent = label;
+    div.append(b, span);
+    statBox.append(div);
+  }
+
+  // Topic buttons
+  const chips = document.getElementById("chips");
+  for (const name of names) {
+    const button = document.createElement("button");
+    button.className = "chip";
+    button.type = "button";
+    button.textContent = name;
+    button.title = "Counts: " + data.topics[name].terms.join(", ");
+    const paint = () => {
+      const on = shown.has(name);
+      button.setAttribute("aria-pressed", on);
+      button.style.background = on ? colour[name] : "";
+    };
+    button.addEventListener("click", () => {
+      shown.has(name) ? shown.delete(name) : shown.add(name);
+      paint(); drawTrend();
+    });
+    paint();
+    chips.append(button);
+  }
+
+  // Trend chart
+  const measure = document.getElementById("measure");
+  measure.addEventListener("change", drawTrend);
+  function series(name) {
+    const t = data.topics[name];
+    if (measure.value === "share_of_speeches") {
+      return t.speeches_mentioning.map((v, i) =>
+        v === null || !data.coverage.speeches[i] ? null
+          : Math.round(v / data.coverage.speeches[i] * 1000) / 10);
+    }
+    return t.per_million_words;
+  }
+  function drawTrend() {
+    const perMillion = measure.value === "per_million_words";
+    const traces = names.filter((n) => shown.has(n)).map((name) => ({
+      x: years, y: series(name), name, type: "scatter", mode: "lines",
+      line: { color: colour[name], width: 2.5 },
+      customdata: data.topics[name].mentions,
+      hovertemplate: perMillion
+        ? "%{x}: %{y:.1f} per million words<br>%{customdata:,} mentions<extra>%{fullData.name}</extra>"
+        : "%{x}: %{y:.1f}% of speeches<extra>%{fullData.name}</extra>",
+    }));
+    Plotly.react("trend", traces, {
+      font: plotFont, margin: { t: 10, r: 10, b: 40, l: 60 }, hovermode: "x unified",
+      legend: { orientation: "h", y: -0.15 },
+      yaxis: { title: perMillion ? "per million words" : "% of speeches", rangemode: "tozero",
+               gridcolor: "#eef1f4" },
+      xaxis: { gridcolor: "#eef1f4" },
+    }, { displayModeBar: false, responsive: true });
+  }
+  drawTrend();
+
+  // Example quotes
+  const exTopic = document.getElementById("ex-topic");
+  const exDecade = document.getElementById("ex-decade");
+  for (const name of names) exTopic.add(new Option(name, name));
+  function fillDecades() {
+    const decades = Object.keys(data.topics[exTopic.value].examples).sort();
+    exDecade.innerHTML = "";
+    for (const d of decades) exDecade.add(new Option(d, d));
+    showQuotes();
+  }
+  function showQuotes() {
+    const list = document.getElementById("quotes");
+    list.innerHTML = "";
+    const quotes = (data.topics[exTopic.value].examples[exDecade.value]) || [];
+    if (!quotes.length) {
+      const li = document.createElement("li");
+      li.className = "empty"; li.textContent = "No mentions found for this topic yet.";
+      list.append(li); return;
+    }
+    for (const q of quotes) {
+      const li = document.createElement("li");
+      const block = document.createElement("blockquote"); block.textContent = q.snippet;
+      const who = document.createElement("div"); who.className = "who";
+      who.textContent = [q.speaker || "Unnamed speaker", q.date, q.heading].filter(Boolean).join(" · ");
+      if (q.url) {
+        who.append(" · ");
+        const a = document.createElement("a"); a.href = q.url; a.textContent = "read the debate";
+        a.rel = "noopener"; who.append(a);
+      }
+      li.append(block, who); list.append(li);
+    }
+  }
+  exTopic.addEventListener("change", fillDecades);
+  exDecade.addEventListener("change", showQuotes);
+  if (names.length) fillDecades();
+
+  // Coverage chart
+  Plotly.newPlot("coverage", [{
+    x: years, y: data.coverage.sitting_days, type: "bar", marker: { color: "#9fb3c8" },
+    customdata: years.map((_, i) => [data.coverage.words[i], data.coverage.speeches[i],
+                                      data.coverage.unreadable_files[i]]),
+    hovertemplate: "%{x}: %{y} sitting days<br>%{customdata[1]:,} speeches, " +
+                   "%{customdata[0]:,} words<br>%{customdata[2]} unreadable files<extra></extra>",
+  }], {
+    font: plotFont, margin: { t: 10, r: 10, b: 40, l: 60 },
+    yaxis: { title: "sitting days", gridcolor: "#eef1f4" }, bargap: 0.15,
+  }, { displayModeBar: false, responsive: true });
+})();
+</script>
+</body>
+</html>

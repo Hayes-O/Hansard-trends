@@ -1,0 +1,20 @@
+# Topics to track. Each topic is a list of words or phrases; a mention of any of them
+# counts for the topic. Matching ignores capitals and treats spaces and hyphens alike,
+# so "net zero" also matches "Net-Zero". A * at the end matches any ending:
+# "immigra*" matches immigration, immigrant, immigrants...
+#
+# Edit, add or remove topics, then re-run the counts (see README).
+
+[years]
+start = 1945
+# end = 2026            # optional; defaults to the current year
+
+[topics]
+"Northern Ireland" = ["northern ireland", "ulster", "stormont", "belfast"]
+"Housing" = ["housing", "council house*", "homeless*", "mortgage*"]
+"NHS" = ["national health service", "nhs"]
+"Climate" = ["climate change", "global warming", "greenhouse gas*", "net zero", "carbon emissions"]
+"Immigration" = ["immigra*", "asylum", "refugee*"]
+"Europe" = ["common market", "european economic community", "european community", "european union", "brexit"]
+"Education" = ["education", "school*", "universit*"]
+"Unemployment" = ["unemploy*", "jobless"]
